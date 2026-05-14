@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Live Prices | ArbiLearn</title>
+    <meta
+      name="description"
+      content="Live crypto price dashboard powered by the CoinGecko public API."
+    >
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="ArbiLearn home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>ArbiLearn</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="concepts.html">Concepts</a>
+        <a href="prices.html" aria-current="page">Live Prices</a>
+        <a href="simulator.html">Block Simulator</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero prices-hero">
+        <div>
+          <p class="eyebrow">CoinGecko API</p>
+          <h1>Live Crypto Prices</h1>
+          <p>
+            BTC, ETH, ARB, and SOL prices update from CoinGecko with current
+            USD value and the 24 hour move.
+          </p>
+        </div>
+        <button class="button button-primary" id="refreshPrices" type="button">
+          <span class="button-icon refresh-icon" aria-hidden="true"></span>
+          Refresh
+        </button>
+      </section>
+
+      <section class="prices-shell" aria-live="polite">
+        <div class="dashboard-topline">
+          <p id="priceStatus">Loading latest market data...</p>
+          <p id="lastUpdated"></p>
+        </div>
+        <div class="price-grid" id="priceGrid" aria-label="Live cryptocurrency prices"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Built by Jatan_06 for Arbitrum Builder Pods.</p>
+      <a href="https://github.com/your-github-username" target="_blank" rel="noreferrer">
+        GitHub profile
+      </a>
+    </footer>
+
+    <script src="js/prices.js"></script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+server.log
+server.err
+.hintrc
+.DS_Store
+Thumbs.db

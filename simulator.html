@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Block Simulator | ArbiLearn</title>
+    <meta
+      name="description"
+      content="Interactive proof-of-work block mining simulator showing nonces, hashes, and chain immutability."
+    >
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="ArbiLearn home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>ArbiLearn</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="concepts.html">Concepts</a>
+        <a href="prices.html">Live Prices</a>
+        <a href="simulator.html" aria-current="page">Block Simulator</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero compact-hero">
+        <p class="eyebrow">Proof of work</p>
+        <h1>Mine Blocks and Watch the Chain Break</h1>
+        <p>
+          A valid block hash starts with <strong>00</strong>. Mine Block 1,
+          mine Block 2, then edit Block 1 data to see why changed history no
+          longer matches the next block.
+        </p>
+      </section>
+
+      <section class="simulator-layout" aria-label="Block mining simulator">
+        <article class="block-card" id="block1Card">
+          <div class="block-card-header">
+            <div>
+              <p class="eyebrow">Genesis link</p>
+              <h2>Block 1</h2>
+            </div>
+            <span class="status-pill" id="block1Status">Block Invalid</span>
+          </div>
+
+          <label class="field">
+            <span>Block Data</span>
+            <textarea id="block1Data" rows="4">Alice sends 0.5 ETH to Bob on Arbitrum.</textarea>
+          </label>
+
+          <label class="field">
+            <span>Previous Hash</span>
+            <input id="block1Prev" type="text" value="GENESIS-ARBITRUM-ROOT" readonly>
+          </label>
+
+          <label class="field">
+            <span>Nonce</span>
+            <input id="block1Nonce" type="number" min="0" value="0">
+          </label>
+
+          <div class="hash-output">
+            <span>Hash</span>
+            <code id="block1Hash">Waiting for hash...</code>
+          </div>
+
+          <button class="button button-primary mine-button" type="button" data-block="1">
+            <span class="button-icon pickaxe-icon" aria-hidden="true"></span>
+            Mine Block 1
+          </button>
+        </article>
+
+        <div class="chain-connector" aria-hidden="true">
+          <span></span>
+        </div>
+
+        <article class="block-card" id="block2Card">
+          <div class="block-card-header">
+            <div>
+              <p class="eyebrow">Reads Block 1</p>
+              <h2>Block 2</h2>
+            </div>
+            <span class="status-pill" id="block2Status">Block Invalid</span>
+          </div>
+
+          <label class="field">
+            <span>Block Data</span>
+            <textarea id="block2Data" rows="4">Bob swaps ETH for ARB inside a Layer 2 app.</textarea>
+          </label>
+
+          <label class="field">
+            <span>Previous Hash</span>
+            <input id="block2Prev" type="text" value="" readonly>
+          </label>
+
+          <label class="field">
+            <span>Nonce</span>
+            <input id="block2Nonce" type="number" min="0" value="0">
+          </label>
+
+          <div class="hash-output">
+            <span>Hash</span>
+            <code id="block2Hash">Waiting for hash...</code>
+          </div>
+
+          <div class="button-row">
+            <button class="button button-primary mine-button" type="button" data-block="2">
+              <span class="button-icon pickaxe-icon" aria-hidden="true"></span>
+              Mine Block 2
+            </button>
+            <button class="button button-ghost" id="syncBlock2" type="button">
+              <span class="button-icon link-icon" aria-hidden="true"></span>
+              Relink
+            </button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Built by Jatan_06 for Arbitrum Builder Pods.</p>
+      <a href="https://github.com/your-github-username" target="_blank" rel="noreferrer">
+        GitHub profile
+      </a>
+    </footer>
+
+    <script src="js/simulator.js"></script>
+  </body>
+</html>
