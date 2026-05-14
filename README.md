@@ -41,15 +41,14 @@ http://localhost:5173
 
 ## Screenshots
 
-Place final screenshots in the `screenshots/` folder:
+All four screenshots are in the `screenshots/` folder:
 
-- `home.png`
-- `concepts.png`
-- `prices.png`
-- `simulator.png`
+- `home.png` — Home / Landing page
+- `concepts.png` — Web3 Concepts comparison cards
+- `prices.png` — Live Crypto Prices dashboard
+- `simulator.png` — Block Mining Simulator
 
 ## Known Issues / Future Improvements
 
-- The footer GitHub URL is a placeholder. Update `https://github.com/your-github-username` before submission.
 - CoinGecko can rate-limit public API requests if the Refresh button is clicked repeatedly.
 - A future version could add wallet connection demos or a deeper Arbitrum bridge walkthrough.
